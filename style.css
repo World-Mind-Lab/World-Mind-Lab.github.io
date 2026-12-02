@@ -468,10 +468,31 @@ h1{
   height: auto;
 }
 
+.research-robots-marquee{
+  overflow: hidden;
+}
+
+.research-robots-track{
+  display: flex;
+  width: 200%;
+  animation: robots-scroll 30s linear infinite;
+}
+
 .research-robots{
   display: block;
-  width: 100%;
+  flex: 0 0 50%;
+  width: 50%;
   height: auto;
+}
+
+/* Each half is identical, so the loop resets without a visible jump. */
+@keyframes robots-scroll{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .research-robots-track{ animation: none; }
 }
 
 .grid-2{
