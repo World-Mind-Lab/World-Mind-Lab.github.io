@@ -790,6 +790,7 @@ table.mini th, table.mini td{ padding: 12px 12px; }
 
 .footer{
   display:flex;
+  flex-direction: column;
   flex-wrap: wrap;
   gap: 10px;
   align-items:center;
@@ -802,6 +803,17 @@ table.mini th, table.mini td{ padding: 12px 12px; }
   /* var(--muted); */
 }
 .footer .dot{ opacity: 0.65; }
+.visitor-map{
+  width: min(100%, 240px);
+  margin: 4px auto 24px;
+  text-align: center;
+}
+.visitor-map:empty{ display: none; }
+.visitor-map iframe,
+.visitor-map canvas,
+.visitor-map img{
+  max-width: 100%;
+}
 
 .big{ font-size: 1.02rem; }
 .steps{
