@@ -470,13 +470,14 @@ h1{
 
 .research-showreel-frame{
   position: relative;
-  width: 100%;
+  width: 95%;
   /* Hide the source video's 20 px outer border on all four sides. */
   aspect-ratio: 2520 / 920;
   margin-top: 28px;
+  margin-inline: auto;
   overflow: hidden;
-  border-radius: 20px;
-  clip-path: inset(0 round 20px);
+  border-radius: 0;
+  clip-path: inset(0);
   background: transparent;
 }
 
