@@ -468,6 +468,16 @@ h1{
   height: auto;
 }
 
+.research-showreel{
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 3;
+  margin-top: 20px;
+  border-radius: 12px;
+  background: transparent;
+}
+
 .research-robots-marquee{
   overflow: hidden;
 }
