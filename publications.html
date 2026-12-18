@@ -16,10 +16,23 @@
       gap: 22px;
     }
 
+    .bg-grain {
+      display: none;
+    }
+
     .publications-note {
       margin: 0;
       font-size: 0.95rem;
       color: rgba(234,240,255,0.72);
+    }
+
+    .publications-content {
+      /* Keep the long list on one opaque surface around composited videos. */
+      background: #1e2225;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+      isolation: isolate;
     }
 
     .publications-content h2 {
@@ -33,6 +46,7 @@
     }
 
     .publications-content ul {
+      background: inherit;
       padding-left: 0;
       margin: 0;
       list-style: none;
@@ -48,6 +62,80 @@
     .publication-entry {
       display: grid;
       gap: 0.22rem;
+    }
+
+    .publications-content li.publication-with-preview {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .publication-preview {
+      display: block;
+      overflow: hidden;
+      border-radius: 0;
+      clip-path: inset(0);
+      contain: paint;
+      line-height: 0;
+    }
+
+    .publication-preview video,
+    .publication-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .publication-video-preview {
+      position: relative;
+      align-self: stretch;
+      min-height: 100px;
+      max-height: 180px;
+    }
+
+    .publication-video-preview video {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .publication-video-natural {
+      align-self: center;
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: auto;
+    }
+
+    .publication-video-natural video {
+      position: static;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @media (max-width: 640px) {
+      .publications-content li.publication-with-preview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .publication-preview {
+        width: min(100%, 180px);
+      }
+
+      .publication-video-preview {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+        max-height: none;
+      }
+
+      .publication-video-natural {
+        aspect-ratio: auto;
+      }
+
     }
 
     .publication-title {
@@ -135,34 +223,46 @@
 
 <h2>2027</h2>
 <ul style="line-height:1.8; font-size:0.95em;">
-  <li>
+  <li data-preview-video="assets/publications/2027/RoboWorld100.mp4" data-preview-poster="assets/publications/2027/RoboWorld100.jpg"
+    data-preview-link="https://boardersmoved.github.io/roboworld100-page/"
+    data-preview-alt="RoboWorld100: diverse real-robot play and world-model demonstrations">
     Haowen Gong<sup>*</sup>, Qiming Qiu<sup>*</sup>, Mazeyu Ji<sup>*</sup>, Zhongyuan Bao, Zijian Wu, Kaiyan Xiao, Zhe Cheng, Shengzhe Gan, Xinglei Yu, <strong>Fangneng Zhan<sup>&dagger;</sup></strong>.
     RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play.
     <em>ICLR 2027</em> | <a class="publication-link" href="https://arxiv.org/abs/2612.11069" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://boardersmoved.github.io/roboworld100-page/" target="_blank" rel="noopener noreferrer">Project</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2027/SteerAct.mp4" data-preview-poster="assets/publications/2027/SteerAct.jpg"
+    data-preview-link="https://steeract.github.io/"
+    data-preview-alt="SteerAct: real-robot transport, cloth folding, and dexterous manipulation">
     Kaichen Zhou<sup>*</sup>, Zhiyan Li<sup>*</sup>, Chongkai Gao, Yuhan Wang, Wenlong Huang, Maggie Wang, <strong>Fangneng Zhan</strong>,
     Manling Li, Qianqian Wang, Mac Schwager, Zhuang Liu, Li Fei-Fei, Mengyu Wang<sup>&dagger;</sup>, Paul Pu Liang<sup>&dagger;</sup>.
     SteerAct: Unlocking Action Models through Few-Shot Temporal Steering.
     <em>ICLR 2027</em> | <a class="publication-link" href="https://arxiv.org/abs/2610.25632" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://steeract.github.io/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/kaichen-z/SteerAct" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2027/Align-VAE.webp"
+    data-preview-link="https://arxiv.org/abs/2610.14734"
+    data-preview-alt="Align-VAE paper results: fine railings, threads, and tire-tread reconstruction compared with other methods">
     Huaizhi Qu, Mingxin Yang, Xintong Han, <strong>Fangneng Zhan<sup>&dagger;</sup></strong>, Chunchao Guo<sup>&dagger;</sup>.
     Align-VAE: Aligning Attention and Geometry in VecSet VAEs for 3D Reconstruction.
     <em>ICLR 2027</em> | <a class="publication-link" href="https://arxiv.org/abs/2610.14734" target="_blank" rel="noopener noreferrer">Paper</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2027/HelixWorld.mp4" data-preview-poster="assets/publications/2027/HelixWorld.jpg"
+    data-preview-link="https://helixworld.org/"
+    data-preview-alt="HelixWorld: crystal-cavern exploration and canyon flight from the OpenReview supplementary videos">
     Lei Ke<sup>*</sup>, Jiahao Pan<sup>*</sup>, Zeyue Tian<sup>*&dagger;</sup>, Kam Man Wu, Pengjun Fang, Jiaming Wang,
     Haoyuan Huang, Hongyu Liu, Chenyang Qi, Ruibin Yuan, Lin Wang, Weijia Chen, <strong>Fangneng Zhan</strong>, Qifeng Chen, Wei Xue<sup>&dagger;</sup>, Yike Guo.
     HelixWorld: A Real-time Interactive Audio-Visual World Model.
     <em>ICLR 2027</em> | <a class="publication-link" href="https://arxiv.org/abs/2609.38123" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://helixworld.org/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/NoizAI/HelixWorld" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2027/VibeArena.webp"
+    data-preview-link="https://openreview.net/pdf?id=64gLvkbg9D"
+    data-preview-alt="VibeArena paper overview: diverse generated worlds, articulated objects, and robot interactions">
     Dongli Wu, Hongye Hou, Yi Rong, Tongyan Hua, Jing Ou, Zhuoxiao Li, Shuai Zhang, <strong>Fangneng Zhan</strong>, Wufan Zhao.
     VibeArena: Self-Evolving Executable Worlds for Embodied Agents.
     <em>ICLR 2027</em> | <a class="publication-link" href="https://openreview.net/forum?id=64gLvkbg9D" target="_blank" rel="noopener noreferrer">Paper</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2027/ReCoSplat.mp4" data-preview-poster="assets/publications/2027/ReCoSplat.jpg"
+    data-preview-link="https://freemancheng.com/ReCoSplat/"
+    data-preview-alt="ReCoSplat: side-by-side online 3D reconstructions of an indoor gallery and a garden">
     Freeman Cheng, Botao Ye, Xueting Li, Junqi You, <strong>Fangneng Zhan</strong>, Ming-Hsuan Yang.
     ReCoSplat: Online Feed-Forward Gaussian Splatting via Render-and-Compare.
     <em>3DV 2027</em> | <a class="publication-link" href="https://arxiv.org/abs/2603.09968" target="_blank" rel="noopener noreferrer">Preprint</a> | <a class="publication-link" href="https://openreview.net/forum?id=q7Uamd5RXN" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://freemancheng.com/ReCoSplat" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/peelstnac/ReCoSplat" target="_blank" rel="noopener noreferrer">Code</a>
@@ -172,139 +272,209 @@
 <h2>2026</h2>
 <ul style="line-height:1.8; font-size:0.95em;">
 
-  <li>
+  <li data-preview-video="assets/publications/2026/TouchMeter.mp4"
+    data-preview-link="https://zijian-wu.github.io/TouchMeter/"
+    data-preview-alt="TouchMeter: Clean wrist RGB and optical touch with fully visible Gripper Closure and Tactile Response curves."
+    data-preview-poster="assets/publications/2026/TouchMeter.jpg">
     Zijian Wu, Mazeyu Ji, Yuelei Li, Xinglei Yu, Qiming Qiu, Zhongyuan Bao, Shengzhe Gan, Haowen Gong,
     Xun Cao, Hao Zhu, <strong>Fangneng Zhan<sup>&dagger;</sup></strong>.
     TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events.
     <em>Preprint 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2612.17163" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://zijian-wu.github.io/TouchMeter/" target="_blank" rel="noopener noreferrer">Project</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2026/Agentic-Robotics.webp"
+    data-preview-link="https://arxiv.org/abs/2611.39572"
+    data-preview-alt="Agentic-Robotics: Original survey Figure 1: perception, action, planning, and feedback for cup placement.">
     Shaoli Hu<sup>*</sup>, Kaichen Zhou<sup>*</sup>, Xuan Qi<sup>*</sup>, Yuhong Zhao<sup>*</sup>, Yue Ma, Feng Chen, Yuelei Li, Zhuoyang Liu, Ao Qu, Mazeyu Ji, Ruihai Wu,
     Xiaomeng Hu, Zhiqin Yang, Chenxin Li, Tsung-Yi Ho, Zhiyong Fan, Qifeng Chen, Jinhua Zhao, Wenhan Luo, Mengyu Wang, Mac Schwager, Paul Liang, <strong>Fangneng Zhan<sup>&dagger;</sup></strong>.
     Agentic Robotics: A Functional Perspective.
     <em>Preprint 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2611.39572" target="_blank" rel="noopener noreferrer">Paper</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/RoboTeam.mp4"
+    data-preview-link="https://changxuanfan.github.io/RoboTeam/"
+    data-preview-alt="RoboTeam: Multi-arm transport on the large L3 table, at source playback speed."
+    data-preview-poster="assets/publications/2026/RoboTeam.jpg">
     Changxuan Fan, Zhongwei Xie, Boyi Zhang, Shaoli Hu, Chang Xu, Xiyu Ren, Yufei Li, Qiao Xiao, Huihao Jing, Kawai Chung, Wenbin Hu,
     Hongyu Luo, Lingyun Xie, Yisen Gao, Chunyang Li, Haoyu Huang, Wuganjing Song, Yuxuan Liu, Chiu Yeung Tang, <strong>Fangneng Zhan</strong>, Xi Yang.
     RoboTeam: Benchmarking Vision-Based Multi-Agent Control of Many Robot Arms in Real Time.
     <em>Preprint 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2611.22138" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://changxuanfan.github.io/RoboTeam/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/changxuanfan/RoboTeam" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/Neuro4D.mp4"
+    data-preview-poster="assets/publications/2026/Neuro4D.jpg"
+    data-preview-link="https://arxiv.org/abs/2610.36610"
+    data-preview-alt="Neuro4D supplementary parkour and drifting-car reconstructions, three seconds each at source speed."
+    data-preview-fit="natural">
     Dulanga Weerakoon, Darshana Rathnayake, Van Minh Do, Hemanth Sabbella, Kaichen Zhou, <strong>Fangneng Zhan</strong>, Alok Prakash, Sanjay E. Sarma, Archan Misra, Paul Pu Liang.
     4D Reconstruction with Events &amp; RGB.
     <em>ECCV 2026 NeVi Workshop</em> | <a class="publication-link" href="https://arxiv.org/abs/2610.36610" target="_blank" rel="noopener noreferrer">Paper</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/LiveAct.mp4"
+    data-preview-link="https://liveact-ai.github.io/"
+    data-preview-alt="LiveAct: Three-arm interaction at three times source speed, repeated twice."
+    data-preview-poster="assets/publications/2026/LiveAct.jpg">
     Xinyu Wang, Huafeng Shi, Yue Ma, Zijie Meng, Teng Xi, Yuzhuo Chen, Yucheng Wang, Ruicheng Zhang, Guoxin Zhang, Pengfei Wan, Xiu Li, <strong>Fangneng Zhan</strong>.
     LiveAct: Towards Real-Time Multi-Agent World Models with Heterogeneous Action Interfaces.
     <em>Preprint 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2610.29408" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://liveact-ai.github.io/" target="_blank" rel="noopener noreferrer">Project</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/T-WLA.mp4"
+    data-preview-link="https://anonymous-submission-20.github.io/T-WLA.github.io/"
+    data-preview-alt="T-WLA: Egg manipulation with the synchronized tactile map."
+    data-preview-poster="assets/publications/2026/T-WLA.jpg">
     Kaichen Zhou<sup>*</sup>, Yuzhen Chen<sup>*</sup>, Hannah Yao<sup>*</sup>, Chonghe Jiang, Rao Fu, Xihang Yu, Wei Dai, Bashar Kabbarah,
     Haoyu Chen, Ishita Goluguri, Zhiyang Dou, Haonan Chen, <strong>Fangneng Zhan</strong>, Mengyu Wang, Wojciech Matusik, Antonio Torralba, Paul Pu Liang.
     T-WLA: Bridging Slow Vision and Fast Touch.
     <em>Preprint 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2610.28814" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://anonymous-submission-20.github.io/T-WLA.github.io/" target="_blank" rel="noopener noreferrer">Project</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/RobotWorld.mp4"
+    data-preview-link="https://robotworldai.github.io/"
+    data-preview-alt="RobotWorld: Original courtyard driving course at source playback speed."
+    data-preview-poster="assets/publications/2026/RobotWorld.jpg">
     Zhiqin Yang, Chenxin Li, Xiaomeng Hu, Yibin Liu, Weidong Huang, Jiankai Sun, Haitao Li, Zijian Wu, Yuzhi Huang, Fanding Huang,
     Hanwen Sun, Jiashun Liu, Jingqi Tong, Mingxin Huang, Shaoli Hu, Shijue Huang, Tianyi Bai, Xinyuan Wang, Yunlong Lin, Zhengyang Tang,
     Zhexin Zhang, Zhuo Chen, Xierui Song, Juntao Dai, Boyuan Chen, Jiaming Ji, <strong>Fangneng Zhan</strong>, Mengkang Hu, Wei Xue, Yonggang Zhang, Han Hu, Tsung-Yi Ho, Yike Guo.
     RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments.
     <em>Preprint 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2610.10409" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://robotworldai.github.io/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/robotworldai/robotworld" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/EgoACT.mp4"
+    data-preview-link="https://ego-act.github.io/"
+    data-preview-alt="EgoACT: Generated microwave-and-fruit interaction; crop selects the generated output panel and removes presentation borders."
+    data-preview-poster="assets/publications/2026/EgoACT.jpg">
     Yue Ma, Pengjie Song, Xinyu Wang, Yi He, Zeqian Long, <strong>Fangneng Zhan</strong>, Kaichen Zhou, Hongyu Liu, Hongfa Wang, Peihao Li, Haoyang Huang, Nan Duan, Qifeng Chen.
     Decoupling Action from Egocentric Observation for World Simulation.
     <em>NeurIPS 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2610.27946" target="_blank" rel="noopener noreferrer">Preprint</a> | <a class="publication-link" href="https://arxiv.org/pdf/2610.27946" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://ego-act.github.io/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/mayuelala/EgoACT" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2026/BudSplat.webp"
+    data-preview-link="https://arxiv.org/pdf/2610.38278"
+    data-preview-alt="BudSplat: Original paper Figure 2: qualitative novel-view comparisons.">
     Muyu Xu, <strong>Fangneng Zhan</strong>, Yu Wei, Ling Shao, Shijian Lu.
     BudSplat: Feed-forward 3D Gaussian Splatting under a Rendering Budget.
     <em>NeurIPS 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2610.38278" target="_blank" rel="noopener noreferrer">Preprint</a> | <a class="publication-link" href="https://arxiv.org/pdf/2610.38278" target="_blank" rel="noopener noreferrer">Paper</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/Act2See.mp4"
+    data-preview-link="https://lauyihong.github.io/act2see/"
+    data-preview-alt="Act2See: Robot interaction with articulated furniture."
+    data-preview-poster="assets/publications/2026/Act2See.jpg">
     Yifeng Liu, Yuzhen Chen, Bingyang Wang, Chengqi Li, Jingyi Lu, Han Li, Yuelei Li, Mazeyu Ji, Kaichen Zhou, Mengyu Wang, <strong>Fangneng Zhan</strong>.
     Act2See: Structured Articulated Representations through Robot Interaction.
     <em>RSS 2026 FM4RoboPlan Workshop</em> | <a class="publication-link" href="https://openreview.net/forum?id=sghH6peEK8" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://lauyihong.github.io/act2see/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/lauyihong/active_perception" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/Stream3D.mp4?v=trimmed"
+    data-preview-link="https://stream-3d.github.io/stream3d.github.io/"
+    data-preview-alt="Stream3D: Four rotating reconstructed 3D objects, with the top and bottom white margins removed."
+    data-preview-poster="assets/publications/2026/Stream3D.jpg?v=trimmed"
+    data-preview-fit="natural">
     Kaichen Zhou<sup>*</sup>, Zeyang Bai<sup>*</sup>, Xinhai Chang<sup>*</sup>, Mengyu Wang, Paul Liang<sup>&dagger;</sup>, <strong>Fangneng Zhan<sup>&dagger;</sup></strong>.
     Stream3D: Sequential Multi-View 3D Generation via Evidential Memory.
     <em>ECCV 2026 OpenSUN3D Workshop</em> | <a class="publication-link" href="https://arxiv.org/abs/2605.21472" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://stream-3d.github.io/stream3d.github.io/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/kaichen-z/STREAM3D" target="_blank" rel="noopener noreferrer">Code</a>
     <span style="color:red;">(Award Candidate)</span>
   </li>
-    <li>
+    <li data-preview-image="assets/publications/2026/RAD.webp"
+    data-preview-link="https://arxiv.org/abs/2410.00713"
+    data-preview-alt="RAD: Original project teaser: robot-captured object inspection and anomaly examples.">
     Kaichen Zhou, Xinhai Chang, Taewhan Kim, Jiadong Zhang, Yang Cao, Chufei Peng, <strong>Fangneng Zhan</strong>, 
     Hao Zhao, Hao Dong, Kai Ming Ting, Ye Zhu.
     RAD: A dataset and benchmark for real-life anomaly detection with robotic observations.
     <em>Preprint 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2410.00713" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://github.com/kaichen-z/RAD" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2026/Visual-Generation.webp"
+    data-preview-link="https://evolvinglmms-lab.github.io/Evolving-Visual-Generation"
+    data-preview-alt="Visual-Generation: Original survey overview of the five levels of visual generation.">
     Keming Wu, Zuhao Yang, Kaichen Zhang, Shizun Wang, Haowei Zhu, Sicong Leng, Zhongyu Yang, Qijie Wang, Sudong Wang, Ziting Wang, 
     Zili Wang, Hui Zhang, Haonan Wang, Hang Zhou, Yifan Pu, Xingxuan Li, <strong>Fangneng Zhan</strong>, Bo Li, Lidong Bing, Yuxin Song, Ziwei Liu, 
     Wenhu Chen, Jingdong Wang, Xinchao Wang, Xiaojuan Qi, Shijian Lu, Bin Wang.
     Visual Generation in the New Era: An Evolution from Atomic Mapping to Agentic World Modeling.
     <em>Preprint 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2604.28185" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://evolvinglmms-lab.github.io/Evolving-Visual-Generation" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/EvolvingLMMs-Lab/Evolving-Visual-Generation" target="_blank" rel="noopener noreferrer">Code</a>
   </li>  
-  <li>
+  <li data-preview-video="assets/publications/2026/GEM-4D.mp4"
+    data-preview-link="https://gem-4d.github.io/"
+    data-preview-alt="GEM-4D: Real-robot manipulation and 4D world-model demonstrations."
+    data-preview-poster="assets/publications/2026/GEM-4D.jpg">
     Kaichen Zhou<sup>*</sup>, Yuzhen Chen<sup>*</sup>, <strong>Fangneng Zhan</strong>, Hang Hua, Grace Chen, Xinhai Chang, Ao Qu, Yilun Du, Zhuang Liu, Paul Pu Liang, Mengyu Wang.
     GEM-4D: Geometry-Enhanced Video World Models for Robot Manipulation.
     <em>ECCV 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2605.22882" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://gem-4d.github.io/" target="_blank" rel="noopener noreferrer">Project</a>
     <span style="color:red;">(WMAS Workshop Best Paper Award Runner-up)</span>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/GeCo.mp4"
+    data-preview-link="https://arxiv.org/abs/2512.22274"
+    data-preview-alt="GeCo: Generated-house video alongside its original GeCo fused inconsistency map, at source playback speed."
+    data-preview-poster="assets/publications/2026/GeCo.jpg">
     Leslie Gu, Junhwa Hur, Charles Herrmann, <strong>Fangneng Zhan</strong>, Todd Zickler, Deqing Sun, Hanspeter Pfister.
     GeCo: A Differentiable Geometric Consistency Metric for Video Generation.
     <em>ECCV 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2512.22274" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://github.com/ShixuanGu/GeCo" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2026/AVSplat.webp"
+    data-preview-link="https://arxiv.org/abs/2609.05925"
+    data-preview-alt="AVSplat: Original paper Figure 2: dense-view rendering comparisons.">
     Muyu Xu, <strong>Fangneng Zhan</strong>, Yu Wei, Hanspeter Pfister, Shijian Lu.
     AVSplat:Dense-View Feed-Forward 3D Gaussian Splatting with Assist-View Preconditioning.
     <em>ECCV 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2609.05925" target="_blank" rel="noopener noreferrer">Paper</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/LiveEdit.mp4"
+    data-preview-link="https://arxiv.org/abs/2606.26740"
+    data-preview-alt="LiveEdit: Edited white-cat and lavender-forest outputs, three seconds each at source playback speed."
+    data-preview-poster="assets/publications/2026/LiveEdit.jpg">
     Xinyu Wang, Chongbo Zhao, <strong>Fangneng Zhan</strong>, Yue Ma.
     LiveEdit: Towards Real-Time Diffusion-Based Streaming Video Editing.
     <em>ECCV 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2606.26740" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://github.com/cp-cp/LiveEdit" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/EasyVFX.mp4"
+    data-preview-link="https://easy-vfx.github.io/"
+    data-preview-alt="EasyVFX: Existing reference/result VFX preview slowed to four seconds."
+    data-preview-poster="assets/publications/2026/EasyVFX.jpg">
     Yue Ma, Xu Ye, Qinghe Wang<sup>&dagger;</sup>, Yucheng Wang, Hongyu Liu, Yinhan Zhang, Xinyu Wang, Yuanpeng Che, Shanhui Mo, 
     Paul Liang, <strong>Fangneng Zhan<sup>&dagger;</sup></strong>, Qifeng Chen.
     EasyVFX: Frequency-Driven Decoupling for Resource-Efficient VFX Generation.
     <em>SIGGRAPH 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2605.22051" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://easy-vfx.github.io/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/mayuelala/EasyVFX" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/FloWM.mp4"
+    data-preview-link="https://flowequivariantworldmodels.github.io/"
+    data-preview-alt="FloWM: Existing top-down and agent-view preview slowed to four seconds."
+    data-preview-poster="assets/publications/2026/FloWM.jpg">
     Hansen Lillemark<sup>*</sup>, Benhao Huang<sup>*</sup>, <strong>Fangneng Zhan</strong>, Yilun Du, T. Anderson Keller.
     Flow Equivariant World Modeling for Partially Observed Dynamic Environments.
     <em>ICML 2026</em> | <a class="publication-link" href="https://arxiv.org/pdf/2601.01075" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://flowequivariantworldmodels.github.io/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/hlillemark/flowm" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/SandboxVLM.mp4"
+    data-preview-link="https://liuyifan22.github.io/sandbox-webpage/"
+    data-preview-alt="SandboxVLM: Existing abstract 3D spatial-reasoning preview slowed to four seconds."
+    data-preview-poster="assets/publications/2026/SandboxVLM.jpg">
     Yifan Liu, <strong>Fangneng Zhan</strong>, Kaichen Zhou, Yilun Du, Paul Pu Liang, Hanspeter Pfister.
     Abstract 3D Perception for Spatial Intelligence in Vision-Language Models.
     <em>CVPR 2026</em> | <a class="publication-link" href="https://www.arxiv.org/pdf/2511.10946" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://liuyifan22.github.io/sandbox-webpage/" target="_blank" rel="noopener noreferrer">Project</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2026/RoboTAG.webp"
+    data-preview-link="https://arxiv.org/abs/2511.07717"
+    data-preview-alt="RoboTAG: Original paper Figure 3: estimated robot configurations overlaid on input views.">
     Yifan Liu, <strong>Fangneng Zhan</strong>, Haowen Sun, Katerina Fragkiadaki, Hanspeter Pfister.
     RoboTAG: End-to-end Robot Pose Estimation via Topological Alignment Graph.
     <em>CVPR 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2511.07717" target="_blank" rel="noopener noreferrer">Paper</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2026/AREA3D.webp"
+    data-preview-link="https://area3d-page.github.io/"
+    data-preview-alt="AREA3D: Original paper Figure 6: object-centric and indoor scene reconstruction settings.">
     Tianling Xu, Shengzhe Gan, Leslie Gu, Yuelei Li, <strong>Fangneng Zhan</strong>, Hanspeter Pfister.
     AREA3D: Active Reconstruction Agent with Unified Feed-Forward 3D Perception and Vision-Language Guidance.
     <em>CVPR 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2512.05131" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://area3d-page.github.io/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/TianlingXu/AREA3D" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2026/PAGE-4D.mp4"
+    data-preview-link="https://page4d.github.io/"
+    data-preview-alt="PAGE-4D: Six seconds of dynamic 4D reconstruction at source speed, excluding the early blank transition."
+    data-preview-poster="assets/publications/2026/PAGE-4D.jpg">
     Kaichen Zhou, Yuhan Wang, Grace Chen, Xinhai Chang, Gaspard Beaudouin, <strong>Fangneng Zhan</strong>, Paul Pu Liang, Mengyu Wang.
     PAGE-4D: Disentangled Pose and Geometry Estimation for 4D Perception.
     <em>ICLR 2026</em> | <a class="publication-link" href="https://www.arxiv.org/abs/2510.17568" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://page4d.github.io/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/kaichen-z/PAGE4D" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2026/MuSASplat-landscape.webp"
+    data-preview-link="https://arxiv.org/abs/2512.07165"
+    data-preview-alt="MuSASplat: Original MuSASplat outputs: the red dining room and outdoor terrace, arranged side by side.">
     Muyu Xu, <strong>Fangneng Zhan</strong>, Xiaoqin Zhang, Ling Shao, Shijian Lu.
     MuSASplat: Efficient Sparse-View 3D Gaussian Splats via Lightweight Multi-Scale Adaptation.
     <em>AAAI 2026</em> | <a class="publication-link" href="https://arxiv.org/abs/2512.07165" target="_blank" rel="noopener noreferrer">Paper</a>
   </li>
-  <li>
+  <li data-preview-link="https://fnzhan.com/projects/Feed-Forward-3D/"
+    data-preview-alt="Feed-Forward-3D: All 48 frames of the animated reconstruction preview over four seconds, with the static top white margin removed."
+    data-preview-fit="natural"
+    data-preview-video="assets/publications/2026/Feed-Forward-3D.mp4"
+    data-preview-poster="assets/publications/2026/Feed-Forward-3D.jpg">
     Jiahui Zhang<sup>*</sup>, Yuelei Li<sup>*</sup>, Anpei Chen, Muyu Xu, Kunhao Liu, Jianyuan Wang, Xiaoxiao Long, Hanxue Liang, Zexiang Xu, Hao Su,
     Christian Theobalt, Christian Rupprecht, Andrea Vedaldi, Kaichen Zhou, Hanspeter Pfister, Paul Pu Liang, Shijian Lu, <strong>Fangneng Zhan</strong>.
     Advances in Feed-Forward 3D Reconstruction and View Synthesis.
@@ -315,23 +485,34 @@
 
 <h2>2025</h2>
 <ul style="line-height:1.8; font-size:0.95em;">
-  <li>
+  <li data-preview-video="assets/publications/2025/3DPR.mp4"
+    data-preview-alt="3DPR: All 35 frames of the existing animated portrait-relighting preview."
+    data-preview-poster="assets/publications/2025/3DPR.jpg"
+    data-preview-fit="natural">
     Pramod Rao, Xilong Zhou, Abhimitra Meka, Gereon Fox, Mallikarjun B R, <strong>Fangneng Zhan</strong>, Tim Weyrich, Bernd Bickel,
     Hanspeter Pfister, Wojciech Matusik, Thabo Beeler, Mohamed Elgharib, Marc Habermann, Christian Theobalt.
     3DPR: Single Image 3D Portrait Relighting with Generative Priors.
     <em>SIGGRAPH Asia 2025</em> | <a class="publication-link" href="https://arxiv.org/abs/2510.15846" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://vcai.mpi-inf.mpg.de/projects/3dpr/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/prraoo/3dpr" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-image="assets/publications/2025/SOGS-landscape.webp"
+    data-preview-alt="SOGS: Original SOGS rendered forest and piano-room results, arranged side by side."
+    data-preview-link="https://arxiv.org/html/2503.07476v1/SOGS_teaser.png">
     Jiahui Zhang, <strong>Fangneng Zhan</strong>, Ling Shao, Shijian Lu.
     SOGS: Second-Order Anchor for Advanced 3D Gaussian Splatting.
     <em>CVPR 2025</em> | <a class="publication-link" href="https://arxiv.org/abs/2503.07476" target="_blank" rel="noopener noreferrer">Paper</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2025/VidSeg.mp4"
+    data-preview-alt="VidSeg: Synchronized input and final segmentation of the skateboarding demonstration."
+    data-preview-poster="assets/publications/2025/VidSeg.jpg"
+    data-preview-fit="natural">
     Qian Wang, Abdelrahman Eldesokey, Mohit Mendiratta, <strong>Fangneng Zhan</strong>, Adam Kortylewski, Christian Theobalt, Peter Wonka.
     Zero-Shot Video Semantic Segmentation based on Pre-Trained Diffusion Models.
     <em>CVPR 2025</em> | <a class="publication-link" href="https://arxiv.org/abs/2405.16947" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://qianwangx.github.io/VidSeg_diffusion/" target="_blank" rel="noopener noreferrer">Project</a> | <a class="publication-link" href="https://github.com/QianWangX/VidSeg_diffusion" target="_blank" rel="noopener noreferrer">Code</a>
   </li>
-  <li>
+  <li data-preview-video="assets/publications/2025/Visual-Acoustic-Fields.mp4"
+    data-preview-alt="Visual-Acoustic-Fields: Six seconds of the original kitchen visual-acoustic interaction demonstration."
+    data-preview-poster="assets/publications/2025/Visual-Acoustic-Fields.jpg"
+    data-preview-fit="natural">
     Yuelei Li, Hyunjin Kim, <strong>Fangneng Zhan</strong>, Ri-Zhao Qiu, Mazeyu Ji, Xiaojun Shan, Paul Pu Liang, Hanspeter Pfister, Xiaolong Wang.
     Visual Acoustic Fields.
     <em>Preprint 2025</em> | <a class="publication-link" href="https://arxiv.org/abs/2503.24270" target="_blank" rel="noopener noreferrer">Paper</a> | <a class="publication-link" href="https://yuelei0428.github.io/projects/Visual-Acoustic-Fields/" target="_blank" rel="noopener noreferrer">Project</a>
@@ -662,6 +843,74 @@
         `  <div class="publication-venue">${conferenceHtml}</div>`,
         '</div>'
       ].filter(Boolean).join('');
+
+      // Preview media is declared explicitly on the selected publication entries.
+      if (item.dataset.previewVideo || item.dataset.previewImage) {
+        const preview = document.createElement('div');
+        preview.className = 'publication-preview';
+        preview.setAttribute('aria-label', item.dataset.previewAlt);
+
+        if (item.dataset.previewVideo) {
+          preview.classList.add('publication-video-preview');
+          if (item.dataset.previewFit === 'natural') {
+            preview.classList.add('publication-video-natural');
+          }
+          const video = document.createElement('video');
+          video.src = item.dataset.previewVideo;
+          video.poster = item.dataset.previewPoster;
+          video.autoplay = true;
+          video.loop = true;
+          video.muted = true;
+          video.defaultMuted = true;
+          video.playsInline = true;
+          video.preload = 'auto';
+          video.setAttribute('autoplay', '');
+          video.setAttribute('loop', '');
+          video.setAttribute('muted', '');
+          video.setAttribute('playsinline', '');
+          video.setAttribute('aria-label', item.dataset.previewAlt);
+          preview.append(video);
+        } else {
+          const image = document.createElement('img');
+          image.src = item.dataset.previewImage;
+          image.alt = item.dataset.previewAlt;
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          preview.append(image);
+        }
+
+        item.classList.add('publication-with-preview');
+        item.prepend(preview);
+      }
+    });
+
+    // Start each visible preview explicitly, including after returning to the tab.
+    const visiblePreviews = new Set();
+    const playPreview = (video) => {
+      video.play().catch((error) => {
+        // Keep a usable play button if browser autoplay is restricted.
+        if (error.name === 'NotAllowedError') video.controls = true;
+      });
+    };
+    const previewObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target: video, isIntersecting }) => {
+        if (isIntersecting) {
+          visiblePreviews.add(video);
+          if (!document.hidden) playPreview(video);
+        } else {
+          visiblePreviews.delete(video);
+          video.pause();
+        }
+      });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.publication-video-preview video').forEach((video) => {
+      previewObserver.observe(video);
+    });
+    document.addEventListener('visibilitychange', () => {
+      visiblePreviews.forEach((video) => {
+        if (document.hidden) video.pause();
+        else playPreview(video);
+      });
     });
   </script>
 </body>

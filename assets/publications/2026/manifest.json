@@ -1,0 +1,316 @@
+[
+  {
+    "index": 0,
+    "name": "TouchMeter",
+    "special": "touchmeter",
+    "source": "fnzhan.github.io/files/showreel/robotics-research-10s.mp4",
+    "description": "Clean wrist RGB and optical touch with fully visible Gripper Closure and Tactile Response curves.",
+    "kind": "video",
+    "file": "TouchMeter.mp4",
+    "poster": "TouchMeter.jpg",
+    "duration_seconds": 5.0
+  },
+  {
+    "index": 1,
+    "name": "Agentic-Robotics",
+    "image": "figure-1.png",
+    "source": "https://arxiv.org/html/2611.39572v1/figures/chapter1/overview_v2.png",
+    "description": "Original survey Figure 1: perception, action, planning, and feedback for cup placement.",
+    "kind": "image",
+    "file": "Agentic-Robotics.webp",
+    "width": 1440,
+    "height": 878
+  },
+  {
+    "index": 2,
+    "name": "RoboTeam",
+    "cached": "roboteam-transport.mp4",
+    "source": "https://changxuanfan.github.io/RoboTeam-media/clips/transport-large-l3.mp4",
+    "start": 0,
+    "span": 6,
+    "crop": "crop=960:526:0:0",
+    "description": "Multi-arm transport on the large L3 table, at source playback speed.",
+    "kind": "video",
+    "file": "RoboTeam.mp4",
+    "poster": "RoboTeam.jpg",
+    "duration_seconds": 6.0
+  },
+  {
+    "index": 3,
+    "name": "Neuro4D",
+    "special": "neuro4d",
+    "source": "https://openreview.net/attachment?id=iSO0piZCv7&name=supplementary_material",
+    "description": "Neuro4D supplementary parkour and drifting-car reconstructions, three seconds each at source speed.",
+    "source_videos": [
+      "davis_parkour_s0.mp4",
+      "davis_drift-turn_s0.mp4"
+    ],
+    "start": 2,
+    "span_per_scene": 3,
+    "crop": "740:620:1140:140 (Neuro4D output panel only)",
+    "kind": "video",
+    "file": "Neuro4D.mp4",
+    "poster": "Neuro4D.jpg",
+    "duration_seconds": 5.87
+  },
+  {
+    "index": 4,
+    "name": "LiveAct",
+    "special": "liveact-fast",
+    "cached": "liveact-three.mp4",
+    "source": "https://liveact-ai.github.io/static/video/p3_three_gen.mp4",
+    "description": "Three-arm interaction at three times source speed, repeated twice.",
+    "kind": "video",
+    "file": "LiveAct.mp4",
+    "poster": "LiveAct.jpg",
+    "duration_seconds": 5.33
+  },
+  {
+    "index": 5,
+    "name": "T-WLA",
+    "personal": "T-WLA.mp4",
+    "description": "Egg manipulation with the synchronized tactile map.",
+    "kind": "video",
+    "file": "T-WLA.mp4",
+    "poster": "T-WLA.jpg",
+    "duration_seconds": 4.53
+  },
+  {
+    "index": 6,
+    "name": "RobotWorld",
+    "cached": "robotworld-driving.mp4",
+    "source": "https://robotworldai.github.io/assets/recordings/f1dc802d864004da50c1.mp4",
+    "start": 2,
+    "span": 8,
+    "description": "Original courtyard driving course at source playback speed.",
+    "kind": "video",
+    "file": "RobotWorld.mp4",
+    "poster": "RobotWorld.jpg",
+    "duration_seconds": 8.0
+  },
+  {
+    "index": 7,
+    "name": "EgoACT",
+    "local": "EgoACT-source.mp4",
+    "source": "https://ego-act.github.io/demo.mp4",
+    "start": 108,
+    "span": 6,
+    "crop": "crop=576:330:704:172",
+    "description": "Generated microwave-and-fruit interaction; crop selects the generated output panel and removes presentation borders.",
+    "kind": "video",
+    "file": "EgoACT.mp4",
+    "poster": "EgoACT.jpg",
+    "duration_seconds": 6.0
+  },
+  {
+    "index": 8,
+    "name": "BudSplat",
+    "image": "figure-8.png",
+    "source": "https://arxiv.org/html/2610.38278v1/budsplat_qualitative_main_448x224.png",
+    "description": "Original paper Figure 2: qualitative novel-view comparisons.",
+    "kind": "image",
+    "file": "BudSplat.webp",
+    "width": 1081,
+    "height": 522
+  },
+  {
+    "index": 9,
+    "name": "Act2See",
+    "personal": "Act2See.mp4",
+    "description": "Robot interaction with articulated furniture.",
+    "kind": "video",
+    "file": "Act2See.mp4",
+    "poster": "Act2See.jpg",
+    "duration_seconds": 4.54
+  },
+  {
+    "index": 10,
+    "name": "Stream3D",
+    "personal": "Stream3D.mp4",
+    "duration": 4,
+    "crop": "crop=640:460:0:54",
+    "description": "Four rotating reconstructed 3D objects, with the top and bottom white margins removed.",
+    "kind": "video",
+    "file": "Stream3D.mp4",
+    "poster": "Stream3D.jpg",
+    "duration_seconds": 4.0
+  },
+  {
+    "index": 11,
+    "name": "RAD",
+    "image": "RAD-teaser.jpg",
+    "source": "https://chang-xinhai.github.io/rad-website/assets/figures/teaser.jpg",
+    "description": "Original project teaser: robot-captured object inspection and anomaly examples.",
+    "kind": "image",
+    "file": "RAD.webp",
+    "width": 1440,
+    "height": 810
+  },
+  {
+    "index": 12,
+    "name": "Visual-Generation",
+    "image": "VisualGeneration.jpg",
+    "source": "https://evolvinglmms-lab.github.io/Evolving-Visual-Generation/assets/figures/overview/fig_5levels_overview.jpg",
+    "description": "Original survey overview of the five levels of visual generation.",
+    "kind": "image",
+    "file": "Visual-Generation.webp",
+    "width": 1440,
+    "height": 810
+  },
+  {
+    "index": 13,
+    "name": "GEM-4D",
+    "personal": "GEM-4D.mp4",
+    "description": "Real-robot manipulation and 4D world-model demonstrations.",
+    "kind": "video",
+    "file": "GEM-4D.mp4",
+    "poster": "GEM-4D.jpg",
+    "duration_seconds": 4.4
+  },
+  {
+    "index": 14,
+    "name": "GeCo",
+    "special": "geco",
+    "source": "https://geco-geoconsistency.github.io/",
+    "description": "Generated-house video alongside its original GeCo fused inconsistency map, at source playback speed.",
+    "source_videos": [
+      "https://geco-geoconsistency.github.io/static/videos/house/deform_house_source.mp4",
+      "https://geco-geoconsistency.github.io/static/videos/house/deform_house_all.mp4"
+    ],
+    "kind": "video",
+    "file": "GeCo.mp4",
+    "poster": "GeCo.jpg",
+    "duration_seconds": 6.0
+  },
+  {
+    "index": 15,
+    "name": "AVSplat",
+    "image": "figure-15.png",
+    "source": "https://arxiv.org/html/2609.05925v1/main_quali.png",
+    "description": "Original paper Figure 2: dense-view rendering comparisons.",
+    "kind": "image",
+    "file": "AVSplat.webp",
+    "width": 1440,
+    "height": 854
+  },
+  {
+    "index": 16,
+    "name": "LiveEdit",
+    "special": "liveedit",
+    "source": "https://live-edit.github.io/",
+    "description": "Edited white-cat and lavender-forest outputs, three seconds each at source playback speed.",
+    "source_videos": [
+      "https://live-edit.github.io/assets/liveedit/keynote/cat_ours.mp4",
+      "https://live-edit.github.io/assets/liveedit/keynote/forest_ours.mp4"
+    ],
+    "kind": "video",
+    "file": "LiveEdit.mp4",
+    "poster": "LiveEdit.jpg",
+    "duration_seconds": 6.0
+  },
+  {
+    "index": 17,
+    "name": "EasyVFX",
+    "personal": "EasyVFX.mp4",
+    "duration": 4,
+    "description": "Existing reference/result VFX preview slowed to four seconds.",
+    "kind": "video",
+    "file": "EasyVFX.mp4",
+    "poster": "EasyVFX.jpg",
+    "duration_seconds": 4.0
+  },
+  {
+    "index": 18,
+    "name": "FloWM",
+    "personal": "FloWM.mp4",
+    "duration": 4,
+    "description": "Existing top-down and agent-view preview slowed to four seconds.",
+    "kind": "video",
+    "file": "FloWM.mp4",
+    "poster": "FloWM.jpg",
+    "duration_seconds": 4.0
+  },
+  {
+    "index": 19,
+    "name": "SandboxVLM",
+    "personal": "SandboxVLM.mp4",
+    "duration": 4,
+    "description": "Existing abstract 3D spatial-reasoning preview slowed to four seconds.",
+    "kind": "video",
+    "file": "SandboxVLM.mp4",
+    "poster": "SandboxVLM.jpg",
+    "duration_seconds": 4.0
+  },
+  {
+    "index": 20,
+    "name": "RoboTAG",
+    "image": "figure-20.png",
+    "source": "https://arxiv.org/html/2511.07717v1/viz.png",
+    "description": "Original paper Figure 3: estimated robot configurations overlaid on input views.",
+    "kind": "image",
+    "file": "RoboTAG.webp",
+    "width": 1440,
+    "height": 810
+  },
+  {
+    "index": 21,
+    "name": "AREA3D",
+    "image": "figure-21.png",
+    "source": "https://arxiv.org/html/2512.05131v1/dataset_plot.png",
+    "description": "Original paper Figure 6: object-centric and indoor scene reconstruction settings.",
+    "kind": "image",
+    "file": "AREA3D.webp",
+    "width": 1268,
+    "height": 675
+  },
+  {
+    "index": 22,
+    "name": "PAGE-4D",
+    "personal": "PAGE-4D.mp4",
+    "start": 1.5,
+    "span": 6,
+    "duration": 6,
+    "description": "Six seconds of dynamic 4D reconstruction at source speed, excluding the early blank transition.",
+    "kind": "video",
+    "file": "PAGE-4D.mp4",
+    "poster": "PAGE-4D.jpg",
+    "duration_seconds": 6.0
+  },
+  {
+    "index": 23,
+    "name": "MuSASplat",
+    "image": "figure-23.png",
+    "source": "https://arxiv.org/html/2512.07165v1/qualitative_main_v3.png",
+    "crop_boxes": [
+      [
+        770,
+        64,
+        969,
+        261
+      ],
+      [
+        770,
+        684,
+        969,
+        881
+      ]
+    ],
+    "description": "Original MuSASplat outputs: the red dining room and outdoor terrace, arranged side by side.",
+    "kind": "image",
+    "file": "MuSASplat-landscape.webp",
+    "width": 804,
+    "height": 400
+  },
+  {
+    "index": 24,
+    "name": "Feed-Forward-3D",
+    "personal_animation": "FF3D.webp",
+    "duration": 4,
+    "crop": "crop=480:318:0:50",
+    "description": "All 48 frames of the animated reconstruction preview over four seconds, with the static top white margin removed.",
+    "kind": "video",
+    "file": "Feed-Forward-3D.mp4",
+    "poster": "Feed-Forward-3D.jpg",
+    "duration_seconds": 4.0
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "index": 0,
+    "name": "3DPR",
+    "personal_animation": "3DPR.webp",
+    "duration": 4,
+    "crop": "crop=480:376:0:40",
+    "source": "fnzhan.github.io/files/publications/3DPR.webp",
+    "description": "All 35 frames of the existing animated portrait-relighting preview.",
+    "kind": "video",
+    "file": "3DPR.mp4",
+    "poster": "3DPR.jpg",
+    "duration_seconds": 4.0
+  },
+  {
+    "index": 1,
+    "name": "SOGS",
+    "image": "SOGS-teaser.png",
+    "source": "https://arxiv.org/html/2503.07476v1/SOGS_teaser.png",
+    "crop_boxes": [
+      [
+        800,
+        39,
+        1109,
+        231
+      ],
+      [
+        756,
+        289,
+        1120,
+        479
+      ]
+    ],
+    "description": "Original SOGS rendered forest and piano-room results, arranged side by side.",
+    "kind": "image",
+    "file": "SOGS-landscape.webp",
+    "width": 804,
+    "height": 400
+  },
+  {
+    "index": 2,
+    "name": "VidSeg",
+    "local": "VidSeg-50.mp4",
+    "source": "https://qianwangx.github.io/VidSeg_diffusion/static/videos/50_9mZFBNGzmok.mp4",
+    "duration": 5.5,
+    "description": "Synchronized input and final segmentation of the skateboarding demonstration.",
+    "kind": "video",
+    "file": "VidSeg.mp4",
+    "poster": "VidSeg.jpg",
+    "duration_seconds": 5.37,
+    "selection": "Center 480x480 of original input (column 1) and final output (column 4)."
+  },
+  {
+    "index": 3,
+    "name": "Visual-Acoustic-Fields",
+    "personal": "VAF.mp4",
+    "start": 0,
+    "span": 6,
+    "duration": 6,
+    "source": "fnzhan.github.io/files/publications/VAF.mp4",
+    "description": "Six seconds of the original kitchen visual-acoustic interaction demonstration.",
+    "kind": "video",
+    "file": "Visual-Acoustic-Fields.mp4",
+    "poster": "Visual-Acoustic-Fields.jpg",
+    "duration_seconds": 6.0
+  }
+]
