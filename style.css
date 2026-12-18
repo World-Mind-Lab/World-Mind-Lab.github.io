@@ -468,14 +468,26 @@ h1{
   height: auto;
 }
 
-.research-showreel{
-  display: block;
+.research-showreel-frame{
+  position: relative;
   width: 100%;
-  height: auto;
-  aspect-ratio: 8 / 3;
-  margin-top: 20px;
-  border-radius: 12px;
+  /* Hide the source video's 20 px outer border on all four sides. */
+  aspect-ratio: 2520 / 920;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 20px;
+  clip-path: inset(0 round 20px);
   background: transparent;
+}
+
+.research-showreel{
+  position: absolute;
+  display: block;
+  max-width: none;
+  width: calc(100% * 2560 / 2520);
+  height: calc(100% * 960 / 920);
+  left: calc(-100% * 20 / 2520);
+  top: calc(-100% * 20 / 920);
 }
 
 .research-robots-marquee{
