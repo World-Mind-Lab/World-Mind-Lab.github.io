@@ -26,8 +26,8 @@
       color: rgba(234,240,255,0.72);
     }
 
-    .publications-content {
-      /* Keep the long list on one opaque surface around composited videos. */
+    .glass.publications-content {
+      /* Override .glass even if the shared stylesheet loads again later. */
       background: #1e2225;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
@@ -46,7 +46,7 @@
     }
 
     .publications-content ul {
-      background: inherit;
+      background: transparent;
       padding-left: 0;
       margin: 0;
       list-style: none;
